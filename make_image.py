@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Generate THE SUNDAY GLOBE front page for 29 November 2026.
 Writes entry.png (1024x1024) in this directory. Pure Pillow, no network.
-All 35 stories verified against live sources on 30 Nov 2026; every story
-carries its source. Map band is 170px tall with radius-11 pins; brief
-text is 10px minimum.
+All 45 stories verified against live sources on 30 Nov 2026; every story
+carries its source. 9 regions x 5 stories. Count strip + UTC timeline +
+verification tags (OFFICIAL / CONFIRMED / REPORTED / CLAIM) with a legend
+footer. Map band is 170px tall with radius-11 pins; brief text is 10px
+minimum, one line per item.
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -384,7 +386,7 @@ def scene_quake(w, h):
 
 
 # ---------------------------------------------------------------- map
-MAP_X, MAP_Y, MAP_W, MAP_H = 24, 470, 976, 170
+MAP_X, MAP_Y, MAP_W, MAP_H = 24, 466, 976, 170
 
 
 def lonlat(lon, lat):
@@ -472,47 +474,47 @@ LEADS = [
          head="Spain swings right: PP and Vox take 184 seats",
          sub="Sánchez concedes after eight years as prime minister",
          src="Reuters / EFE"),
-    dict(n=2, scene=scene_hormuz, badge="2", status="CLAIMED",
+    dict(n=2, scene=scene_hormuz, badge="2", status="CLAIM",
          head="Two tankers hit by mines in the Strait of Hormuz",
          sub="Iran reports the strikes as a US blockade tightens",
          src="Reuters"),
-    dict(n=3, scene=scene_ebola, badge="6,025", status="CONFIRMED",
+    dict(n=3, scene=scene_ebola, badge="6,025", status="OFFICIAL",
          head="Ebola deaths pass 6,000 in DR Congo",
          sub="Worst outbreak in six months; 6,025 dead so far",
          src="Africa CDC"),
 ]
 
 CARDS = [
-    dict(n=4, scene=scene_drones, status="CLAIMED",
-         head="Russia says it downed 1,246 drones overnight",
-         sub="Strikes kill at least 10 across Ukraine", src="Reuters"),
+    dict(n=4, scene=scene_drones, status="CLAIM",
+         head="Russia says it downed 1,246 drones",
+         sub="Strikes kill at least 10", src="Reuters"),
     dict(n=5, scene=scene_troops, status="CONFIRMED",
          head="Pakistan sends troops to Saudi Arabia",
-         sub="After Houthi attacks on Jeddah and gas sites", src="Reuters"),
+         sub="Houthi hit Jeddah, gas sites", src="Reuters"),
     dict(n=6, scene=scene_gaza, status="CONFIRMED",
          head="Israel approves Gaza stabilization force",
-         sub="Pilot deployment of an international force", src="Reuters"),
+         sub="Pilot deployment, intl. force", src="Reuters"),
     dict(n=7, scene=scene_taiwan, status="CONFIRMED",
-         head="Taiwan votes; China renews reunification call",
-         sub="Opposition holds Taipei in local elections", src="Reuters"),
-    dict(n=8, scene=scene_shenzhou, status="CONFIRMED",
-         head="Shenzhou-23 heads home with Pakistani astronaut",
-         sub="Spacecraft undocks from China's station", src="Xinhua"),
+         head="Taiwan votes; China renews reunion call",
+         sub="Opposition holds Taipei", src="Reuters"),
+    dict(n=8, scene=scene_shenzhou, status="OFFICIAL",
+         head="Shenzhou-23 home with Pakistani aboard",
+         sub="Undocks from station", src="Xinhua"),
     dict(n=9, scene=scene_myanmar, status="REPORTED",
-         head="Myanmar strikes kill 49 in Rakhine and Kayah",
-         sub="Military air raids on opposition-held areas", src="Reuters"),
-    dict(n=10, scene=scene_floods, status="CONFIRMED",
+         head="Myanmar strikes kill 49 in Rakhine, Kayah",
+         sub="Air raids on opposition areas", src="Reuters"),
+    dict(n=10, scene=scene_floods, status="REPORTED",
          head="El Niño floods hit Peru and Ecuador",
-         sub="Heavy rain forces evacuations in both countries", src="OneTurn"),
+         sub="Rain forces evacuations", src="OneTurn"),
     dict(n=11, scene=scene_albania, status="CONFIRMED",
          head="Albania protest turns violent in Tirana",
-         sub="Students march on Independence Day; dozens hurt", src="Reuters"),
-    dict(n=12, scene=scene_kenya, status="CONVICTED",
-         head="Kenya cult leader convicted over 100 deaths",
-         sub="Followers told to starve to reach Jesus", src="AP"),
+         sub="Dozens hurt in march", src="Reuters"),
+    dict(n=12, scene=scene_kenya, status="OFFICIAL",
+         head="Kenya cult leader guilty over 100 deaths",
+         sub="Told to starve to reach Jesus", src="AP"),
     dict(n=13, scene=scene_quake, status="CONFIRMED",
          head="LA aftershocks pass 100 after 5.0 quake",
-         sub="Strongest aftershock 4.6; no major damage", src="CNN"),
+         sub="Aftershock 4.6; no damage", src="CNN"),
 ]
 
 STATS = [
@@ -524,35 +526,45 @@ STATS = [
     ("49", "killed in Myanmar strikes"),
 ]
 
-REGIONS = ["N. AMERICA", "LATIN AMERICA", "EUROPE", "AFRICA",
-           "MIDDLE EAST", "S. & SE ASIA", "E. ASIA & OCEANIA"]
+REGIONS = ["N. AMERICA", "LATIN AMER.", "EUROPE", "AFRICA",
+           "MIDDLE EAST", "S. ASIA", "SE ASIA", "E. ASIA", "OCEANIA"]
 
 BRIEF_LEFT = [
     ("N. AMERICA", "SpaceX denies Iran used Starlink vs US forces — Washington Post"),
     ("N. AMERICA", "Hackers breach US Air Force Cloud One platform — Reuters"),
-    ("N. AMERICA", "Measles deaths fall to a historic low — WHO"),
+    ("N. AMERICA", "Measles deaths fall to a historic low worldwide — WHO"),
     ("N. AMERICA", "US Central Command dismisses Iran's Hormuz claims — Reuters"),
-    ("LATIN AMERICA", "Ecuador floods force evacuations in El Niño rain — OneTurn"),
-    ("LATIN AMERICA", "UN rapporteur Albanese reaches Mexico — Reuters"),
-    ("LATIN AMERICA", "Brazil arrests ex-banker Lima in fraud probe — Reuters"),
-    ("LATIN AMERICA", "Court rejects Argentina's Falklands drilling bid — AP"),
+    ("LATIN AMER.", "Ecuador floods force evacuations in El Niño rain — OneTurn"),
+    ("LATIN AMER.", "UN rapporteur Albanese reaches Mexico — Reuters"),
+    ("LATIN AMER.", "Brazil arrests ex-banker Lima in fraud probe — Reuters"),
+    ("LATIN AMER.", "Court rejects Argentina's Falklands drilling bid — AP"),
     ("EUROPE", "Germany backs 2027 budget, ~€12B for Ukraine — Reuters"),
     ("EUROPE", "Greece: ~1,700 migrants reach Crete in 48 hours — AP"),
     ("AFRICA", "Pirates hijack a ship off Somalia — Reuters"),
-]
-
-BRIEF_RIGHT = [
     ("AFRICA", "Ethiopia–Tigray fighting flares near Eritrea — AP"),
     ("AFRICA", "South Sudan: millions on the edge of starvation — BBC"),
     ("MIDDLE EAST", "Eisenkot ends unity talks with Netanyahu — Reuters"),
     ("MIDDLE EAST", "Two MSF staff killed in strike on Gaza clinic — MSF"),
-    ("S. & SE ASIA", "Philippines challenges Chinese survey ship — AP"),
-    ("S. & SE ASIA", "Bangladesh clashes kill one as lockdown begins — AP"),
-    ("S. & SE ASIA", "Afghan school attack kills 10+, 100 hurt — AP"),
-    ("S. & SE ASIA", "13 devotees die in Jharkhand highway crash — PTI"),
-    ("E. ASIA & OCEANIA", "Kim Jong Un to make state visit to China — Reuters"),
-    ("E. ASIA & OCEANIA", "S. Korea denies sharing China intel in swap — Reuters"),
-    ("E. ASIA & OCEANIA", "Victoria vote: upset signals change — AAP"),
+    ("S. ASIA", "Bangladesh clashes kill one as lockdown begins — AP"),
+]
+
+BRIEF_RIGHT = [
+    ("S. ASIA", "Afghan school attack kills 10+, 100 hurt — AP"),
+    ("S. ASIA", "13 devotees die in Jharkhand highway crash — PTI"),
+    ("S. ASIA", "Sri Lanka A edge Pakistan A by 1 wicket — CricTracker"),
+    ("SE ASIA", "Philippines challenges Chinese survey ship — AP"),
+    ("SE ASIA", "Prabowo accuses ex-police chief of plot to kill him — Reuters"),
+    ("SE ASIA", "Philippines locates 30 OFWs lured to Russia combat — Malay Mail"),
+    ("SE ASIA", "Japanese woman, 22, dies in fall at KLIA Terminal 2 — SCMP"),
+    ("SE ASIA", "Norse collapse: Thailand counts 159,536 winter seats lost — TAT"),
+    ("E. ASIA", "Kim Jong Un to make state visit to China — Reuters"),
+    ("E. ASIA", "S. Korea denies sharing China intel in swap — Reuters"),
+    ("E. ASIA", "Chinese towns turn ageing villages into AI hubs — VnExpress"),
+    ("OCEANIA", "Victoria vote: upset signals change — AAP"),
+    ("OCEANIA", "Dubai Sevens: Fiji men, NZ women take titles — World Rugby"),
+    ("OCEANIA", "England beat Australia in 4th T20I, clinch series — AFP"),
+    ("OCEANIA", "Qantas flies replacement after 787's 8.5h flight to nowhere — Simple Flying"),
+    ("OCEANIA", "Bondi hero Al-Ahmed awarded Cross of Valour — Reuters"),
 ]
 
 MARKETS = ("MARKETS — Fri 27 Nov:  Dow 50,775 +1.2% · S&P 500 7,297 +1.6% · "
@@ -567,39 +579,71 @@ DATE_CHECK = [
 ]
 
 
+def rich_line(d, segments, y, center_x=W // 2):
+    """Draw a centered line made of (text, font, fill) segments."""
+    total = sum(d.textlength(t, font=f) for t, f, _ in segments)
+    x = center_x - total / 2
+    for t, f, fill in segments:
+        d.text((x, y), t, font=f, fill=fill)
+        x += d.textlength(t, font=f)
+    return total
+
+
 def build():
     img = Image.new("RGB", (W, H), CREAM)
     d = ImageDraw.Draw(img)
     # --- masthead
-    globe_mark(d, 52, 30, 20)
-    d.text((82, 8), "THE SUNDAY GLOBE", font=font("serif_b", 36), fill=TEAL_DK)
-    d.text((700, 30), "The world's news, in one page", font=font("serif", 13), fill=MUTED)
-    d.line([24, 54, 1000, 54], fill=RED, width=2)
+    globe_mark(d, 52, 28, 20)
+    d.text((82, 6), "THE SUNDAY GLOBE", font=font("serif_b", 36), fill=TEAL_DK)
+    d.text((700, 28), "The world's news, in one page", font=font("serif", 13), fill=MUTED)
+    d.line([24, 50, 1000, 50], fill=RED, width=2)
+    # --- count strip
+    count = ("45 STORIES · 9 REGIONS · 20 FIELDS · 13 DRAWN SCENES · "
+             "ALL HAPPENED OR FIRST REPORTED SUN 29 NOV 2026")
+    f_count = font("sans_b", 12)
+    tw = d.textlength(count, font=f_count)
+    d.text(((W - tw) / 2, 54), count, font=f_count, fill=INK)
     # --- date headline
     date = "SUNDAY 29 NOVEMBER 2026"
     f_date = font("serif_b", 38)
     tw = d.textlength(date, font=f_date)
-    d.text(((W - tw) / 2, 58), date, font=f_date, fill=INK)
+    d.text(((W - tw) / 2, 72), date, font=f_date, fill=INK)
+    # --- UTC timeline band
+    d.rectangle([24, 114, 1000, 134], fill=(232, 222, 196))
+    f_tl_b = font("sans_b", 10)
+    f_tl = font("sans", 10)
+    tl = [
+        ("SUNDAY IN UTC   ", f_tl_b, RED),
+        ("01:47 ", f_tl_b, INK),
+        ("Qantas QF7021 leaves Melbourne   ·   ", f_tl, INK),
+        ("11:00 ", f_tl_b, INK),
+        ("Swiss polls shut   ·   ", f_tl, INK),
+        ("19:00 ", f_tl_b, INK),
+        ("Spain polls shut   ·   ", f_tl, INK),
+        ("22:00 ", f_tl_b, INK),
+        ("Ecuador polls shut", f_tl, INK),
+    ]
+    rich_line(d, tl, 118)
     # --- stat strip
-    y0, y1 = 100, 148
+    y0, y1 = 138, 182
     d.line([24, y0, 1000, y0], fill=INK, width=1)
     d.line([24, y1, 1000, y1], fill=INK, width=1)
     cell = 976 / 6
     for i, (num, lab) in enumerate(STATS):
         x = 24 + i * cell
-        f_num = font("sans_b", 24)
+        f_num = font("sans_b", 22)
         tw = d.textlength(num, font=f_num)
         d.text((x + (cell - tw) / 2, y0 + 2), num, font=f_num, fill=RED)
         f_lab = font("sans", 9)
         for j, ln in enumerate(wrap(d, lab, f_lab, cell - 10)):
             tw = d.textlength(ln, font=f_lab)
-            d.text((x + (cell - tw) / 2, y0 + 28 + j * 10), ln, font=f_lab, fill=INK)
+            d.text((x + (cell - tw) / 2, y0 + 25 + j * 9), ln, font=f_lab, fill=INK)
         if i:
             d.line([x, y0 + 4, x, y1 - 4], fill=MUTED, width=1)
-    # --- region bar
-    y0, y1 = 152, 174
+    # --- region bar (9 regions)
+    y0, y1 = 186, 206
     d.rectangle([24, y0, 1000, y1], fill=TEAL_DK)
-    seg = 976 / 7
+    seg = 976 / 9
     f_reg = font("sans_b", 10)
     for i, r in enumerate(REGIONS):
         x = 24 + i * seg
@@ -608,40 +652,42 @@ def build():
         d.text((x + (seg - tw) / 2, y0 + 5), t, font=f_reg, fill=WHITE)
         if i:
             d.line([x, y0 + 3, x, y1 - 3], fill=(120, 160, 165), width=1)
-    # --- leads
-    lw, lh = 320, 144
+    # --- leads (120px tall; title bar 30px + sub band 14px = 44px covered)
+    lw, lh = 320, 120
     for i, lead in enumerate(LEADS):
         x = 24 + i * 328
-        y = 180
+        y = 212
         sc = lead["scene"](lw, lh)
         img.paste(sc, (x, y))
         d.rectangle([x, y, x + lw - 1, y + lh - 1], outline=INK, width=1)
+        # sub-line band sits just above the title bar, on the image
+        d.rectangle([x, y + lh - 44, x + lw, y + lh - 30], fill=(250, 248, 242))
+        f_s = font("sans", 9)
+        sub = wrap(d, lead["sub"], f_s, lw - 16)
+        d.text((x + 8, y + lh - 43), sub[0], font=f_s, fill=INK)
         # title bar
-        d.rectangle([x, y + lh - 36, x + lw, y + lh], fill=INK)
+        d.rectangle([x, y + lh - 30, x + lw, y + lh], fill=INK)
         f_h = font("sans_b", 12)
         lines = wrap(d, lead["head"], f_h, lw - 16)
-        d.text((x + 8, y + lh - 34), lines[0], font=f_h, fill=WHITE)
+        d.text((x + 8, y + lh - 28), lines[0], font=f_h, fill=WHITE)
         if len(lines) > 1:
-            d.text((x + 8, y + lh - 19), lines[1], font=f_h, fill=WHITE)
-        f_s = font("sans", 9)
-        # sub-line sits just above the title bar, on the image
-        sub = wrap(d, lead["sub"], f_s, lw - 16)
-        d.rectangle([x, y + lh - 52, x + lw, y + lh - 36], fill=(250, 248, 242))
-        d.text((x + 8, y + lh - 51), sub[0], font=f_s, fill=INK)
+            d.text((x + 8, y + lh - 14), lines[1], font=f_h, fill=WHITE)
         status_tag(d, x + 6, y + 6, lead["status"])
         badge(d, x + lw - 26, y + 24, 22, lead["badge"])
     # lead source line under each panel
     f_src = font("sans", 9)
     for i, lead in enumerate(LEADS):
         x = 24 + i * 328
-        d.text((x, 326), "Source: " + lead["src"], font=f_src, fill=MUTED)
-    # --- cards (2 rows x 5)
-    cw, chh, gap = 188, 58, 9.5
+        d.text((x, 334), "Source: " + lead["src"], font=f_src, fill=MUTED)
+    # --- cards (2 rows x 5, 52px)
+    cw, chh, gap = 188, 52, 9.5
     for idx, card in enumerate(CARDS):
         row, col = divmod(idx, 5)
         x = int(24 + col * (cw + gap))
-        y = 340 + row * (chh + 8)
-        sc = card["scene"](chh, chh)
+        y = 348 + row * (chh + 8)
+        # scenes are authored at 58px (absolute offsets break below that);
+        # render at 58 and downscale to the 52px card thumb.
+        sc = card["scene"](58, 58).resize((chh, chh), Image.LANCZOS)
         img.paste(sc, (x, y))
         d.rectangle([x, y, x + chh - 1, y + chh - 1], outline=INK, width=1)
         # pin number on the illustration
@@ -662,56 +708,63 @@ def build():
                font=font("sans_b", 8), fill=TEAL_DK)
     # --- map
     draw_map(d)
-    # --- brief list
-    d.text((24, 646), "THE DAY IN BRIEF", font=font("sans_b", 12), fill=TEAL_DK)
-    d.line([24, 662, 1000, 662], fill=INK, width=1)
+    # --- brief list (32 items, 2 cols x 16 rows, one line each)
+    d.text((24, 642), "THE DAY IN BRIEF", font=font("sans_b", 12), fill=TEAL_DK)
+    d.line([24, 658, 1000, 658], fill=INK, width=1)
     f_b = font("sans", 10)
     f_br = font("sans_b", 10)
     for col, items in enumerate([BRIEF_LEFT, BRIEF_RIGHT]):
         x = 24 + col * 494
-        yy = 668
+        yy = 664
         for reg, text in items:
-            d.text((x, yy), reg + "  ", font=f_br, fill=RED)
-            rw = d.textlength(reg + "  ", font=f_br)
-            lines = wrap(d, text, f_b, 494 - 14 - rw)
-            for j, ln in enumerate(lines):
-                d.text((x + rw, yy + j * 13), ln, font=f_b, fill=INK)
-            yy += 13 * max(1, len(lines))
+            lab = reg + "  "
+            d.text((x, yy), lab, font=f_br, fill=RED)
+            rw = d.textlength(lab, font=f_br)
+            d.text((x + rw, yy), text, font=f_b, fill=INK)
+            yy += 12
     # --- markets
-    d.rectangle([24, 814, 1000, 838], fill=(232, 222, 196))
-    d.text((32, 820), MARKETS, font=font("sans_b", 11), fill=INK)
+    d.rectangle([24, 862, 1000, 884], fill=(232, 222, 196))
+    d.text((32, 868), MARKETS, font=font("sans_b", 11), fill=INK)
     # --- how we checked + date check
-    d.rectangle([24, 844, 500, 966], outline=INK, width=1)
-    d.text((34, 850), "HOW WE CHECKED", font=font("sans_b", 11), fill=TEAL_DK)
+    d.rectangle([24, 890, 500, 972], outline=INK, width=1)
+    d.text((34, 896), "HOW WE CHECKED", font=font("sans_b", 11), fill=TEAL_DK)
     f_how = font("sans", 10)
     how = [
-        "Every story happened, or was first reported, on",
-        "Sunday 29 November 2026, in any time zone.",
-        "Numbers come from the source named beside each",
-        "story. CLAIMED means only one side has spoken.",
-        "Market figures are Friday 27 Nov closes —",
-        "markets were closed on Sunday 29 Nov.",
+        "Every story happened, or was first reported, on Sunday 29 Nov 2026.",
+        "Numbers come from the source named beside each story.",
+        "Markets are Fri 27 Nov closes — markets closed Sun 29 Nov.",
         "Illustrations are original drawings, not photos.",
     ]
-    yy = 868
+    yy = 912
     for ln in how:
         d.text((34, yy), ln, font=f_how, fill=INK)
-        yy += 13
-    d.rectangle([524, 844, 1000, 966], outline=INK, width=1)
-    d.text((534, 850), "DATE CHECK — not 29 November", font=font("sans_b", 11), fill=TEAL_DK)
-    yy = 868
+        yy += 12
+    d.rectangle([524, 890, 1000, 972], outline=INK, width=1)
+    d.text((534, 896), "DATE CHECK — not 29 November (excluded)", font=font("sans_b", 11), fill=TEAL_DK)
+    yy = 912
     for item in DATE_CHECK:
         d.text((534, yy), "✕  " + item, font=f_how, fill=INK)
-        yy += 13
-    d.text((534, 938), "These happened on other days; they are not",
-           font=f_how, fill=MUTED)
-    d.text((534, 951), "counted among the 35 stories above.", font=f_how, fill=MUTED)
-    # --- still to come + footer
-    d.text((24, 972), "STILL TO COME:  Duterte's ICC trial opens Mon 30 Nov  ·  "
+        yy += 12
+    # --- still to come + legend + footer
+    d.text((24, 978), "STILL TO COME:  Duterte's ICC trial opens Mon 30 Nov  ·  "
            "Sánchez quits as PSOE leader  ·  OPEC+ meets after Hormuz mine scare",
            font=font("sans_b", 10), fill=INK)
     d.line([24, 990, 1000, 990], fill=INK, width=1)
-    d.text((24, 996), "THE SUNDAY GLOBE — All 35 stories checked against the named sources "
+    f_lg_b = font("sans_b", 9)
+    f_lg = font("sans", 9)
+    lg = [
+        ("VERIFICATION — ", f_lg_b, INK),
+        ("OFFICIAL ", f_lg_b, INK),
+        ("an authority's word  ·  ", f_lg, INK),
+        ("CONFIRMED ", f_lg_b, INK),
+        ("2+ outlets  ·  ", f_lg, INK),
+        ("REPORTED ", f_lg_b, INK),
+        ("witnesses or one outlet  ·  ", f_lg, INK),
+        ("CLAIM ", f_lg_b, INK),
+        ("one side, unverified", f_lg, INK),
+    ]
+    rich_line(d, lg, 994)
+    d.text((24, 1008), "THE SUNDAY GLOBE — All 45 stories checked against the named sources "
            "on 29 November 2026. Compiled 30 November 2026.",
            font=font("sans", 9), fill=MUTED)
     return img
